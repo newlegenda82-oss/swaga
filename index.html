@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101010">
+<title>StandChillow Menu</title>
+<style>
+:root{--bg:#0d0e10;--panel:#17191d;--panel2:#202329;--text:#f2f3f5;--muted:#9298a3;--accent:#e34b4b;--line:#2b2e35}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#292020 0,#101114 42%,#090a0c 100%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:grid;place-items:center;padding:18px}
+.app{width:min(100%,410px);background:rgba(19,20,24,.97);border:1px solid #343039;border-radius:22px;overflow:hidden;box-shadow:0 22px 70px #000b}
+header{padding:20px 20px 16px;background:linear-gradient(120deg,#2a1719,#17181c 65%);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between}.logo{font-size:12px;letter-spacing:2px;color:#ff7777;font-weight:800}.version{font-size:11px;color:#b8aeb0;background:#ffffff0b;padding:6px 9px;border-radius:20px}
+h1{font-size:23px;margin:9px 0 3px;letter-spacing:.3px}.sub{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:7px;padding:13px 14px 0}.tab{flex:1;border:1px solid var(--line);background:#17191d;color:#aeb3bd;padding:10px 5px;border-radius:10px;font-weight:650}.tab.active{background:#3a2023;border-color:#824044;color:#fff}
+main{padding:14px}.section-title{font-size:11px;letter-spacing:1.5px;color:#a3a8b1;margin:4px 2px 10px;text-transform:uppercase}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);padding:13px 13px;border-radius:13px;margin-bottom:9px}
+.item strong{display:block;font-size:14px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.switch{width:44px;height:25px;border:0;border-radius:30px;background:#3a3d45;padding:3px;flex:none;transition:.18s}
+.switch:after{content:"";display:block;width:19px;height:19px;background:#c4c7ce;border-radius:50%;transition:.18s}
+.switch.on{background:var(--accent)}.switch.on:after{transform:translateX(19px);background:white}
+.page{display:none}.page.active{display:block}
+.action{width:100%;padding:13px;border:1px solid #754044;background:#382124;color:#fff;border-radius:12px;font-weight:700;margin-top:5px}
+.note{font-size:11px;color:#8f949e;line-height:1.5;padding:12px 3px 2px}
+.status{display:flex;align-items:center;gap:7px;color:#aeb3bc;font-size:11px;margin-top:14px}.dot{width:7px;height:7px;border-radius:50%;background:#71c58b}
+footer{padding:12px 17px;border-top:1px solid var(--line);color:#727985;font-size:10px;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">SC / ANDROID</div><div class="version">UI DEMO · v0.1</div></div>
+ <h1>StandChillow Menu</h1>
+ <div class="sub">Локальная демонстрация интерфейса</div>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-tab="visual">Визуал</button>
+ <button class="tab" data-tab="tools">Инструменты</button>
+ <button class="tab" data-tab="settings">Настройки</button>
+</nav>
+<main>
+ <section class="page active" id="visual">
+  <div class="section-title">Внешний вид</div>
+  <div class="item"><div><strong>Тёмная тема</strong><small>Оформление панели</small></div><button class="switch on" aria-label="Тёмная тема"></button></div>
+  <div class="item"><div><strong>Акцентная подсветка</strong><small>Красные элементы интерфейса</small></div><button class="switch on" aria-label="Подсветка"></button></div>
+  <div class="item"><div><strong>Компактный режим</strong><small>Уменьшить отступы меню</small></div><button class="switch" aria-label="Компактный режим"></button></div>
+ </section>
+ <section class="page" id="tools">
+  <div class="section-title">Демонстрационные функции</div>
+  <div class="item"><div><strong>Тестовый маркер</strong><small>Показывает индикатор в этом меню</small></div><button class="switch" aria-label="Тестовый маркер"></button></div>
+  <div class="item"><div><strong>Отладочная сетка</strong><small>Включает сетку только в демо-панели</small></div><button class="switch" aria-label="Отладочная сетка"></button></div>
+  <div class="item"><div><strong>Счётчик FPS интерфейса</strong><small>Демонстрационный статус, не игровой FPS</small></div><button class="switch" aria-label="Счётчик"></button></div>
+  <p class="note">Эти переключатели изменяют только состояние демонстрационного интерфейса. Они не взаимодействуют со Standoff 2 и не дают игровых преимуществ.</p>
+ </section>
+ <section class="page" id="settings">
+  <div class="section-title">Параметры</div>
+  <div class="item"><div><strong>Сбросить настройки</strong><small>Вернуть исходное состояние переключателей</small></div><button class="action" id="reset" style="width:auto;margin:0;padding:9px 12px">Сброс</button></div>
+  <div class="item"><div><strong>Версия</strong><small>StandChillow Menu · 0.1</small></div><span style="color:#ff8585;font-weight:700">DEMO</span></div>
+  <p class="note">Это первая UI-версия. Для настоящего Android APK потребуется отдельная сборка оболочки приложения.</p>
+ </section>
+ <div class="status"><span class="dot"></span><span id="state">Интерфейс запущен</span></div>
+</main>
+<footer>НЕ ПОДКЛЮЧЕНО К ИГРЕ · ЛОКАЛЬНЫЙ ПРОТОТИП</footer>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')],pages=[...document.querySelectorAll('.page')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));pages.forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));}));
+document.querySelectorAll('.switch').forEach(s=>s.addEventListener('click',()=>{s.classList.toggle('on');document.getElementById('state').textContent='Настройки интерфейса обновлены';}));
+document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('.switch').forEach((s,i)=>s.classList.toggle('on',i<2));document.getElementById('state').textContent='Настройки сброшены';});
+</script>
+</body></html>
